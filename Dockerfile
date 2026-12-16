@@ -5,7 +5,7 @@
 # same commit gets the same base layers (#156); Dependabot (docker ecosystem) proposes digest bumps.
 # Written out in full, not through an ARG, so Dependabot can read and update it.
 
-FROM node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS base
+FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH CI=true
 RUN corepack enable
 WORKDIR /repo
@@ -21,7 +21,7 @@ RUN pnpm --filter web build
 # Production-only dependency tree for the runtime stage.
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm --filter web deploy --prod --legacy /out
 
-FROM node:24-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS runtime
+FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS runtime
 ENV NODE_ENV=production PORT=3000 HOST=0.0.0.0 SQUAD_DIR=/app/.squad MIGRATIONS_DIR=/app/drizzle
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends tini && rm -rf /var/lib/apt/lists/*
