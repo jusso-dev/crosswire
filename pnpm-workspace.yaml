@@ -13,3 +13,7 @@ overrides:
   # GHSA-g3hv-75wg-m249 (ReDoS, fixed in 11.0.1). Only eslint and typescript-eslint use minimatch (dev
   # tooling); they declare ^10 but only use the Minimatch class and minimatch(), unchanged in 11.
   'minimatch@>=7.0.0 <11.0.1': ^11.0.1
+  # GHSA-37g9-w4hg-h9qr (fixed in 8.23.0).
+  'ws@>=8.0.0 <8.23.0': ^8.23.0
+  # GHSA-3v2p-hm54-8qcq (fixed in 0.222.0).
+  '@opentelemetry/instrumentation-http@<0.222.0': 0.222.0
