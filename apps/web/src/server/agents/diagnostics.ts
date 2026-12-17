@@ -5,7 +5,7 @@ import { installedSquadSdkVersion, squadSdkPackageHasBackendExport, SQUAD_SDK_PI
 
 export interface ConfigDiagnostic {
   ok: boolean
-  sdk: { required: string; resolved: string; backendExport: boolean; harnessAdapter: 'absent-from-1.1.0'; copilotSeatRequired: false }
+  sdk: { required: string; resolved: string; backendExport: boolean; harnessAdapter: 'not-imported'; copilotSeatRequired: false }
   provider: { provider: string; model: string | null; auth: string | null }
   flags: { memory: string; runs: string; egress: string; approvalBinding: string }
   budgets: { maxInputTokens: number; maxOutputTokens: number; maxInflight: number; contextWindowTokens: number; spendCapConfigured: boolean; priceConfigured: boolean; price: 'unpriced' | 'configured' }
@@ -40,7 +40,7 @@ export function configurationDiagnostic(): ConfigDiagnostic {
   if (e.BUDGET_MAX_SPEND_MICROS !== undefined && e.BUDGET_USD_PER_MILLION_TOKENS === undefined) ok = false
   return {
     ok,
-    sdk: { required: SQUAD_SDK_PIN, resolved, backendExport: squadSdkPackageHasBackendExport(), harnessAdapter: 'absent-from-1.1.0', copilotSeatRequired: false },
+    sdk: { required: SQUAD_SDK_PIN, resolved, backendExport: squadSdkPackageHasBackendExport(), harnessAdapter: 'not-imported', copilotSeatRequired: false },
     provider: { provider: model.provider, model: model.model, auth: model.auth },
     flags: { memory: e.MEMORY_GOVERNANCE, runs: e.RUN_LEDGER, egress: e.EGRESS_FILTER, approvalBinding: e.APPROVAL_BINDING },
     budgets: {
@@ -54,15 +54,15 @@ export function configurationDiagnostic(): ConfigDiagnostic {
     },
     policy,
     limits: [
-      'UsageLedger and ContextUtilizationTracker are in the 1.1.0 dist and are not package exports. Crosswire does not file-URL import them. Observed tokens are stored in Postgres. Context refusal is local, at 0.8.',
+      'UsageLedger and ContextUtilizationTracker are in the 2.0.0 dist and are not package exports. Crosswire does not file-URL import them. Observed tokens are stored in Postgres. Context refusal is local, at 0.8.',
       'When BUDGET_USD_PER_MILLION_TOKENS is unset, usage is unpriced: estimated_cost_micros is null. Crosswire does not store 0 as a dollar cost. A spend cap without a rate refuses the model call. A spend cap also refuses when today already has an unpriced row. A finished model call with no token count is stored as null tokens and blocks the daily cap until the next UTC day. Explicit provider zeroes are a real count, except a 0/0 report on a turn that already has assistant text: that turn is stored with null tokens. A run claims its input estimate under a per-org lock before the model call. A cost that does not fit in a Postgres integer is stored as null micros. CostTracker totals are kept per organisation.',
       'Capacity slots are claimed on the run row. Reconcile returns only a slot that row held. It does not set inflight from the count of running rows, so one org cannot rewrite another. A legacy ledger has no run row: that slot is released in memory only, and a crash can leave it taken. A cancel written on the run row aborts the live model call in this process. That abort is not a timeout.',
       'Run replay redacts secrets and keeps the rest of the payload, including samples, until sample retention clears sample arrays. An org member can open one run and read that full redacted output. Another organisation cannot.',
       'SOC turns use Azure or an OpenAI-compatible endpoint. They do not use SquadClient or a Copilot seat.',
-      'HarnessAdapter and preview 2.0.0-preview.3 are not imported.',
+      'Experimental HarnessAdapter and @bradygaster/squad-sdk/backend are not imported.',
       'Token estimates from text length are a pre-call gate. The usage ledger stores provider counts only.',
       'TanStack AI 1.2.0 chat() has no output-cap field. Crosswire sends modelOptions.max_tokens and stops the stream at BUDGET_MAX_OUTPUT_TOKENS * 4 characters.',
-      'pnpm may warn that @opentelemetry/api@1.10.0 does not satisfy the SDK peer range <1.10.0. The SOC import graph does not use those paths. The pin stays 1.1.0.',
+      'pnpm may warn that @opentelemetry/api@1.10.0 does not satisfy an SDK peer range <1.10.0. The SOC import graph does not use those paths. The pin stays 2.0.0.',
     ],
   }
 }

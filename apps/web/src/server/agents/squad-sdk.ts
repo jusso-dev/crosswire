@@ -20,12 +20,12 @@ import { LocalMemoryStore, type MemoryClassification, type MemoryWriteRequest, t
 import { CostTracker } from '@bradygaster/squad-sdk/runtime/cost-tracker'
 
 /**
- * Squad SDK 1.1.0 boundary.
+ * Squad SDK 2.0.0 boundary.
  *
  * SOC turns stay on LlmAgentRuntime. This module calls the stable library. It does not import
  * `@bradygaster/squad-sdk/client`, `@bradygaster/squad-sdk/backend`, or `@github/copilot-sdk`.
  *
- * 1.1.0 has UsageLedger and ContextUtilizationTracker in dist/runtime, and the exports map does
+ * 2.0.0 has UsageLedger and ContextUtilizationTracker in dist/runtime, and the exports map does
  * not list them. This module does not file-URL import those files. Tenant usage stays in Postgres.
  * Context refusal is Crosswire's, at the same 0.8 threshold the installed tracker documents.
  * CostTracker, which is an export, records a dollar figure only when the operator set a rate.
@@ -39,8 +39,8 @@ import { CostTracker } from '@bradygaster/squad-sdk/runtime/cost-tracker'
  * The SDK store is process-local and not org-isolated. Tenant memory stays in Postgres.
  * Production calls classify(). write() is for the acceptance test and for refuse-path checks.
  */
-export const SQUAD_SDK_PIN = '1.1.0'
-/** Same default the installed 1.1.0 ContextUtilizationTracker documents. Crosswire blocks at this ratio. */
+export const SQUAD_SDK_PIN = '2.0.0'
+/** Same default the installed 2.0.0 ContextUtilizationTracker documents. Crosswire blocks at this ratio. */
 export const CONTEXT_WARNING_THRESHOLD = 0.8
 
 export interface SquadContextSnapshot {

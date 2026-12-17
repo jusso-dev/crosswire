@@ -42,7 +42,7 @@ function walkSource(dir: string, acc: string[] = [], tsx = true) {
   return acc
 }
 
-describe('Squad SDK 1.1.0 runtime boundary', () => {
+describe('Squad SDK 2.0.0 runtime boundary', () => {
   it('rejects an empty agent name with the SDK validation error', () => {
     expect(() => defineAgent({ name: '', role: 'x' })).toThrow(BuilderValidationError)
   })
@@ -77,13 +77,13 @@ describe('Squad SDK 1.1.0 runtime boundary', () => {
     expect(ours.getSummary().totalInputTokens).toBe(3)
   })
 
-  it('pins 1.1.0 in package.json, the lockfile, and the installed package', () => {
+  it('pins 2.0.0 in package.json, the lockfile, and the installed package', () => {
     const pkg = JSON.parse(readFileSync(path.join(webRoot, 'package.json'), 'utf8')) as { dependencies: Record<string, string> }
-    expect(pkg.dependencies['@bradygaster/squad-sdk']).toBe('1.1.0')
+    expect(pkg.dependencies['@bradygaster/squad-sdk']).toBe('2.0.0')
     const lock = readFileSync(path.join(repoRoot, 'pnpm-lock.yaml'), 'utf8')
-    expect(lock).toContain('@bradygaster/squad-sdk@1.1.0')
+    expect(lock).toContain('@bradygaster/squad-sdk@2.0.0')
     expect(installedSquadSdkVersion()).toBe(SQUAD_SDK_PIN)
-    expect(squadSdkPackageHasBackendExport()).toBe(false)
+    expect(squadSdkPackageHasBackendExport()).toBe(true)
   })
 
   it('keeps the supported export boundary and does not file-URL import unexported runtime files', () => {
