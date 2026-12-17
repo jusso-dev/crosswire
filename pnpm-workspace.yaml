@@ -17,3 +17,5 @@ overrides:
   'ws@>=8.0.0 <8.23.0': ^8.23.0
   # GHSA-3v2p-hm54-8qcq (fixed in 0.222.0).
   '@opentelemetry/instrumentation-http@<0.222.0': 0.222.0
+  # GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404, fixed in 4.6.6). @github/copilot-sdk pulls zod@4.3.6.
+  'zod@<4.6.6': 4.6.7
